@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Document Processing System</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 AI Document Processing System</h1>
+            <p class="subtitle">Aadhaar Card & PAN Card Information Extraction</p>
+        </header>
+
+        <main>
+            <!-- Upload Section -->
+            <section class="upload-section">
+                <div id="drop-zone" class="drop-zone">
+                    <div class="drop-content">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <polyline points="17,8 12,3 7,8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <line x1="12" y1="3" x2="12" y2="15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <p class="drop-text">Drag & drop your document here</p>
+                        <p class="drop-subtext">or</p>
+                        <button id="file-picker-btn" class="btn btn-secondary">Choose File</button>
+                        <input type="file" id="file-input" accept=".jpg,.jpeg,.png,.pdf" hidden>
+                        <p class="file-types">Supported: JPG, JPEG, PNG, PDF (Max 10MB)</p>
+                    </div>
+                </div>
+
+                <!-- File Preview -->
+                <div id="preview-container" class="preview-container hidden">
+                    <h3>Document Preview</h3>
+                    <div id="preview-content" class="preview-content"></div>
+                    <div class="file-info">
+                        <span id="file-name"></span>
+                        <span id="file-size"></span>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button id="process-btn" class="btn btn-primary" disabled>
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <circle cx="12" cy="12" r="10" stroke-width="2"/>
+                            <polyline points="12,6 12,12 16,14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Process Document
+                    </button>
+                    <button id="clear-btn" class="btn btn-secondary hidden">
+                        Clear
+                    </button>
+                </div>
+            </section>
+
+            <!-- Loading Section -->
+            <section id="loading-section" class="loading-section hidden">
+                <div class="spinner"></div>
+                <p class="loading-text">Processing your document...</p>
+                <p class="loading-subtext">This may take a moment as we analyze with AI models</p>
+            </section>
+
+            <!-- Results Section -->
+            <section id="results-section" class="results-section hidden">
+                <h2>Extraction Results</h2>
+                
+                <!-- Document Type -->
+                <div class="result-card">
+                    <h3>Document Type</h3>
+                    <div id="document-type" class="document-type"></div>
+                </div>
+
+                <!-- Confidence Scores -->
+                <div class="result-card">
+                    <h3>Confidence Scores</h3>
+                    <div id="confidence-scores" class="confidence-scores"></div>
+                </div>
+
+                <!-- Extracted Fields -->
+                <div class="result-card">
+                    <h3>Extracted Information</h3>
+                    <div id="extracted-fields" class="extracted-fields"></div>
+                </div>
+
+                <!-- JSON Output -->
+                <div class="result-card">
+                    <h3>JSON Output</h3>
+                    <pre id="json-output" class="json-output"></pre>
+                    <button id="copy-json-btn" class="btn btn-small">Copy JSON</button>
+                </div>
+            </section>
+
+            <!-- Error Section -->
+            <section id="error-section" class="error-section hidden">
+                <div class="error-message">
+                    <svg class="error-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="12" cy="12" r="10" stroke-width="2"/>
+                        <line x1="15" y1="9" x2="9" y2="15" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="9" y1="9" x2="15" y2="15" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <h3>Error Processing Document</h3>
+                    <p id="error-text"></p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Powered by PaddleOCR-VL & Qwen2.5-VL | Built with FastAPI</p>
+        </footer>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+# AI-Powered Government Identity Document Processing System
+# Requirements for hybrid OCR + VLM document extraction
+
+# ============================================
+# Core Web Framework
+# ============================================
+fastapi==0.115.6
+uvicorn==0.34.0
+python-multipart==0.0.20
+
+# ============================================
+# Image Processing & Computer Vision
+# ============================================
+opencv-python==4.10.0.84
+Pillow==11.1.0
+pdf2image==1.17.0
+numpy==2.2.1
+
+# ============================================
+# OCR Engine (Primary Extraction)
+# ============================================
+paddleocr==3.2.0
+paddlepaddle==2.6.2
+
+# ============================================
+# Vision-Language Models (Optional - Requires GPU)
+# Note: These are optional for enhanced accuracy
+# PaddleOCR works independently without these
+# ============================================
+# transformers==4.48.0          # For Qwen2.5-VL
+# torch==2.5.1                   # For VLM inference
+# accelerate==1.2.1              # For model loading
+# moondream==0.1.0               # Lightweight VLM alternative
+
+# ============================================
+# Utilities & Data Processing
+# ============================================
+python-dateutil==2.9.0
+regex==2024.11.6
